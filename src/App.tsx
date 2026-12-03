@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useLab } from './state/useLab';
 import { SCENARIOS } from './engine/scenarios';
 import { buildConfirmationSvg, buildExport, parseExport } from './engine/export';
@@ -6,10 +6,35 @@ import { downloadText, readTextFile, safeFileName } from './ui/download';
 import SceneSvg from './ui/SceneSvg';
 import { DevicePanel, LedgerPanel, TracePanel } from './ui/Panels';
 import { BranchTree, ExperimentList } from './ui/BranchTree';
+import PulseLab from './ui/pulse/PulseLab';
+
+type AppMode = 'ray' | 'pulse';
+
+function readInitialMode(): AppMode {
+  try {
+    return localStorage.getItem('beam-lab-mode') === 'pulse' ? 'pulse' : 'ray';
+  } catch {
+    return 'ray';
+  }
+}
 
 export default function App() {
   const lab = useLab();
   const fileRef = useRef<HTMLInputElement | null>(null);
+  const [mode, setMode] = useState<AppMode>(readInitialMode);
+
+  const switchMode = (m: AppMode) => {
+    setMode(m);
+    try {
+      localStorage.setItem('beam-lab-mode', m);
+    } catch {
+      /* 隐私模式等场景忽略 */
+    }
+  };
+
+  if (mode === 'pulse') {
+    return <PulseLab onSwitchRay={() => switchMode('ray')} />;
+  }
 
   if (!lab.ready) {
     return <div className="boot">正在打开本地实验台（IndexedDB）…</div>;
@@ -50,6 +75,24 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <div className="brand">🔦 分光实验台 <span>Beam Splitting Lab</span></div>
+        <div className="mode-switch" role="tablist" aria-label="实验模式">
+          <button
+            className="mode-tab active"
+            onClick={() => switchMode('ray')}
+            role="tab"
+            aria-selected="true"
+          >
+            几何光线追迹
+          </button>
+          <button
+            className="mode-tab"
+            onClick={() => switchMode('pulse')}
+            role="tab"
+            aria-selected="false"
+          >
+            🧮 离散相干脉冲网络
+          </button>
+        </div>
         <div className="toolbar">
           <label className="scene-select">
             装置

@@ -223,3 +223,101 @@ button.mini { padding: 2px 8px; font-size: 12px; }
   .layout { grid-template-columns: 1fr; }
   .sidebar { overflow: visible; }
 }
+
+/* ================= 离散相干脉冲网络模式 ================= */
+.mode-switch { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.mode-tab {
+  border: none; border-radius: 0; padding: 6px 12px; background: var(--panel-2);
+  color: var(--muted); font-size: 13px; white-space: nowrap;
+}
+.mode-tab:hover:not(:disabled) { border-color: transparent; color: #fff; background: #16233f; }
+.mode-tab.active { background: #0369a1; color: #fff; font-weight: 600; }
+
+.pulse-app { display: flex; flex-direction: column; height: 100%; }
+.pulse-topbar .brand { font-size: 16px; }
+.pulse-net-title { color: var(--muted); font-size: 13px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pulse-run-tag { margin-left: 10px; color: var(--accent); font-size: 11px; }
+
+.pulse-layout {
+  flex: 1; min-height: 0;
+  display: grid; grid-template-columns: 340px minmax(0, 1fr) 400px;
+  gap: 12px; padding: 12px;
+}
+.pulse-sidebar { overflow-y: auto; display: flex; flex-direction: column; gap: 12px; min-height: 0; padding-right: 2px; }
+.pulse-panel { padding: 11px 12px; }
+.pulse-panel h2 { font-size: 14.5px; }
+
+.pulse-canvas-panel {
+  display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+}
+.pulse-canvas-panel .canvas-head h1 { font-size: 17px; }
+.pulse-canvas-wrap { flex: 1; min-height: 420px; display: flex; }
+.pulse-canvas { width: 100%; height: 100%; background: #0a1326; border-radius: 8px; touch-action: none; }
+.pulse-node { user-select: none; }
+.pulse-port.port-target { animation: port-pulse 1s ease-in-out infinite; }
+.pulse-port.port-armed { stroke: #fbbf24 !important; stroke-width: 3.2; }
+@keyframes port-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.port-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 3px; vertical-align: middle; }
+.port-dot.out { background: #fbbf24; }
+.port-dot.in { background: #34d399; }
+
+.pulse-errors { margin-top: 8px; max-height: 170px; overflow-y: auto; }
+.pulse-stale { margin-top: 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.bs-formula {
+  background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 10px; font-size: 12.5px; line-height: 1.8; color: #cbd5e1;
+}
+.wire-endpoint { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.wire-arrow { color: var(--accent); font-weight: 700; }
+.chip-out { color: #fcd34d; border-color: #92610a; }
+.chip-in { color: #6ee7b7; border-color: #0f766e; }
+
+.inj-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.inj-item { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+.inj-head { display: flex; gap: 6px; align-items: center; }
+.inj-target { flex: 1; min-width: 0; font-size: 12px; padding: 4px 6px; }
+.inj-fields { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 6px; }
+.inj-fields .num-field { margin-bottom: 0; font-size: 11px; }
+.inj-preview { font-size: 11px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+.pulse-chart-wrap { border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); padding: 6px 8px 4px; }
+.pulse-chart { display: block; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 2px 4px 4px; }
+.chart-legend-item { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.chart-legend-item i { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+.chart-legend-max { color: var(--text); font-weight: 600; margin-left: 2px; font-variant-numeric: tabular-nums; }
+.chart-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+
+.curve-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.curve-list li { display: flex; gap: 6px; align-items: center; }
+.curve-list li.viewing .exp-btn { outline: 1px solid var(--accent); border-radius: 6px; }
+
+.slot-scrub { display: flex; gap: 6px; align-items: center; }
+.slot-scrub input[type='range'] { flex: 1; min-width: 60px; padding: 0; accent-color: var(--accent); }
+.slot-current { font-size: 12px; color: var(--muted); margin: 6px 0 2px; }
+.io-inspector { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; max-height: 360px; overflow-y: auto; padding-right: 2px; }
+.io-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; }
+.io-head { display: flex; gap: 8px; align-items: center; font-size: 12.5px; margin-bottom: 5px; flex-wrap: wrap; }
+.io-phi { margin-left: auto; color: #c4b5fd; font-variant-numeric: tabular-nums; }
+.io-int { margin-left: auto; color: #6ee7b7; font-variant-numeric: tabular-nums; }
+.io-rows { display: flex; flex-direction: column; gap: 2px; }
+.io-row { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 6px; font-size: 11.5px; align-items: center; }
+.io-port { color: var(--muted); }
+.io-port.out { color: #fcd34d; }
+.io-port.in { color: #6ee7b7; }
+.io-cpx { font-variant-numeric: tabular-nums; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.io-mag { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 1360px) {
+  .pulse-layout { grid-template-columns: 300px minmax(0, 1fr) 370px; }
+}
+@media (max-width: 1120px) {
+  .pulse-app { height: auto; min-height: 100%; }
+  .pulse-layout { grid-template-columns: 1fr; }
+  .pulse-sidebar { overflow: visible; }
+  .pulse-canvas-panel { min-height: 600px; }
+  .pulse-canvas-wrap { min-height: 440px; }
+}

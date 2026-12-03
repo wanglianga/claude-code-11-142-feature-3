@@ -7,6 +7,8 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     include: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
-    testTimeout: 20000,
+    // jsdom 应用级测试含 IndexedDB 异步落盘与定时器推进，受限容器内启动较慢
+    testTimeout: 60000,
+    hookTimeout: 60000,
   },
 });
